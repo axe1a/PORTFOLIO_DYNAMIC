@@ -1,0 +1,67 @@
+/* Admin styles for portfolio_dynamic admin pages */
+:root{--primary:#2c98f0;--danger:#e74c3c;--muted:#666;--fg:#000;--border:#ddd}
+
+body.admin { font-family: "Quicksand", Arial, sans-serif; padding:0; margin:0; color:var(--muted); background:#fff; }
+
+/* Admin header and nav */
+.admin-header { background:linear-gradient(135deg, var(--primary) 0%, rgba(44,152,240,0.95) 100%); color:#fff; padding:1.5em 0; border-bottom:3px solid var(--primary); }
+.admin-header-inner { max-width:1200px; margin:0 auto; padding:0 1.5em; }
+.admin-title { font-family: "Playfair Display", Georgia, serif; font-size:28px; font-weight:400; margin:0 0 1em 0; color:#fff; }
+.admin-nav { display:flex; gap:8px; flex-wrap:wrap; }
+.admin-nav-item { padding:8px 14px; background:rgba(255,255,255,0.2); color:#fff; text-decoration:none; border-radius:4px; font-size:13px; font-weight:500; transition:0.3s; }
+.admin-nav-item:hover { background:rgba(255,255,255,0.35); }
+.admin-logout { background:rgba(139,0,0,0.3); }
+.admin-logout:hover { background:rgba(139,0,0,0.5); }
+
+/* Main content */
+body.admin > :not(.admin-header) { max-width:1200px; margin:0 auto; padding:1.5em; }
+
+/* Buttons */
+.btn{display:inline-block;padding:8px 12px;border-radius:4px;border:1px solid transparent;cursor:pointer;background:#fff;color:var(--primary);font-weight:600;font-family:"Quicksand",Arial,sans-serif;transition:0.2s}
+.btn:hover{opacity:0.95}
+.btn-primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn-danger{background:var(--danger);color:#fff;border-color:var(--danger)}
+
+/* Table */
+.admin-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+.admin-table th{background:#f5f5f5;border:1px solid #e0e0e0;padding:10px;text-align:left;font-weight:600;color:var(--fg)}
+.admin-table td{border:1px solid #e8e8e8;padding:10px;text-align:left}
+
+/* Form layout */
+input[type=text],input[type=password],input[type=email],textarea{font-family:"Quicksand",Arial,sans-serif;padding:8px;border:1px solid var(--border);border-radius:4px;font-size:14px}
+input[type=text],input[type=password],input[type=email]{width:100%}
+textarea{width:100%;resize:vertical}
+
+/* Modal */
+.modal-backdrop{position:fixed;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:2000}
+.modal{background:#fff;padding:24px;border-radius:8px;max-width:520px;width:96%;box-shadow:0 15px 40px rgba(0,0,0,0.2);font-family:"Quicksand",Arial,sans-serif}
+.modal h3{font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:400;margin:0 0 14px 0;color:var(--fg)}
+.modal .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.modal p{margin:10px 0;font-size:14px}
+.modal input{margin:6px 0}
+
+/* Utility */
+.text-muted{color:#777}
+[x-cloak]{display:none!important}
+
+/* Manage links list on dashboard */
+.admin-manage-list{list-style:disc;margin:8px 0 0 20px;padding:0;font-size:15px}
+.admin-manage-list li{margin:8px 0}
+.admin-manage-list a{color:var(--primary);text-decoration:none;font-weight:600}
+.admin-manage-list a:hover{text-decoration:underline}
+
+/* Two-column admin layout for forms + existing items */
+.admin-two-col{display:flex;gap:28px;align-items:flex-start}
+.admin-two-col .left{flex:0 0 60%}
+.admin-two-col .right{flex:0 0 36%;max-width:36%}
+.existing-list{display:flex;flex-direction:column;gap:12px}
+.existing-item{border:1px solid #e6e6e6;padding:12px;border-radius:6px;background:#fff}
+.existing-content{color:#333;margin-bottom:8px}
+.existing-image img{display:block;margin:0 0 8px 0;max-width:100%;height:auto}
+.existing-form textarea{width:100%}
+.existing-form .actions{display:flex;gap:8px;align-items:center}
+
+@media (max-width:900px){
+	.admin-two-col{flex-direction:column}
+	.admin-two-col .left,.admin-two-col .right{flex:1 1 auto;max-width:none}
+}
